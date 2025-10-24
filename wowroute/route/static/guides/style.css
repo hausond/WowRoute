@@ -1,0 +1,81 @@
+body {
+    margin: 0;
+    background-color: #0a0a0f;
+    color: #e0d8b0;
+    font-family: 'Trebuchet MS', sans-serif;
+}
+
+header {
+    background-color: #1c1c24;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #c49b3f;
+}
+
+nav a {
+    color: #c49b3f;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #fff;
+}
+
+.banner {
+    text-align: center;
+    background: url("../img/banner.jpg") center/cover no-repeat;
+    padding: 100px 20px;
+    color: #fff;
+}
+
+.guide-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 40px;
+    gap: 30px;
+}
+
+.guide-card {
+    background-color: #1c1c24;
+    border: 1px solid #c49b3f;
+    border-radius: 10px;
+    width: 300px;
+    text-align: center;
+    padding: 15px;
+    transition: 0.3s;
+}
+
+.guide-card:hover {
+    transform: scale(1.05);
+}
+
+.guide-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 10px;
+    background-color: #c49b3f;
+    color: #000;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: #e5c573;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #c49b3f;
+    background-color: #1c1c24;
+    color: #c49b3f;
+}

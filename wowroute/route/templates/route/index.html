@@ -1,7 +1,9 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WoW Guides — Главная</title>
     <link rel="stylesheet" href="{% static 'route/style.css' %}">
 </head>
@@ -16,26 +18,32 @@
         </nav>
     </header>
 
-    <section class="banner">
-        <h2>Лучшие гайды по WoW: War Within</h2>
-        <p>Актуальные советы, билды и стратегии для всех классов.</p>
+   
+    <section class="banner" style="background-image: url('{% static "route/img/banner.jpg" %}');">
+        <div class="overlay">
+            <h2>Лучшие гайды по WoW: War Within</h2>
+            <p>Актуальные советы, билды и стратегии для всех классов Азерота.</p>
+        </div>
     </section>
 
-    <main>
+    <main class="content">
+        <h2 class="section-title">Популярные гайды</h2>
         <div class="guide-list">
             {% for guide in guides %}
             <div class="guide-card">
                 <img src="{% static guide.image %}" alt="{{ guide.title }}">
-                <h3>{{ guide.title }}</h3>
-                <p>{{ guide.desc }}</p>
-                <a href="#" class="btn">Читать</a>
+                <div class="guide-content">
+                    <h3>{{ guide.title }}</h3>
+                    <p>{{ guide.desc }}</p>
+                    <a href="#" class="btn">Читать</a>
+                </div>
             </div>
             {% endfor %}
         </div>
     </main>
 
     <footer>
-        <p>© 2025 WoW Guides | Сделано с ❤️ фанатами Азерота</p>
+        <p>© 2025 WoW Guides | Сделано фанатами Азерота ❤️</p>
     </footer>
 </body>
 </html>

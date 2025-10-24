@@ -1,0 +1,146 @@
+body {
+    margin: 0;
+    background-color: #0a0a0f;
+    color: #e0d8b0;
+    font-family: 'Trebuchet MS', sans-serif;
+}
+
+header {
+    background-color: #1c1c24;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #c49b3f;
+}
+
+nav a {
+    color: #c49b3f;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #fff;
+}
+
+.banner {
+    position: relative;
+    background: url("../img/banner.jpg") center/cover no-repeat;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.overlay {
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 28px;
+    color: #c49b3f;
+    margin-top: 40px;
+}
+
+.guide-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 40px;
+    gap: 30px;
+}
+
+.guide-card {
+    background-color: #1c1c24;
+    border: 1px solid #c49b3f;
+    border-radius: 10px;
+    width: 320px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.guide-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #c49b3f55;
+}
+
+.guide-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.guide-content {
+    padding: 15px;
+}
+
+.guide-content h3 {
+    color: #e5c573;
+    margin-bottom: 10px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 10px;
+    background-color: #c49b3f;
+    color: #000;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background-color: #e5c573;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #c49b3f;
+    background-color: #1c1c24;
+    color: #c49b3f;
+}
+
+.banner {
+    position: relative;
+    background: url("{% static 'route/img/banner.jpg' %}") no-repeat center center/cover;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+}
+
+.banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.banner .overlay {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.banner h2 {
+    font-size: 2.4em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 10px #000;
+}
+
+.banner p {
+    font-size: 1.2em;
+    color: #ddd;
+}

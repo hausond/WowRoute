@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WoW Guides — Выбор специализации: {{ wow_class.name }}</title>
+    <link rel="stylesheet" href="{% static 'route/style.css' %}">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <h1>⚔️ World of Warcraft Guides</h1>
+        <nav>
+            <a href="{% url 'route:index' %}">Главная</a>
+            <a href="#">Классы</a>
+        </nav>
+    </header>
+
+    <main class="guide-container">
+        <!-- Баннер класса -->
+        <section class="guide-banner" style="background-image: url('{% static wow_class.image %}');">
+            <div class="overlay">
+                <h2>{{ wow_class.name }}</h2>
+                <p>Выберите специализацию, чтобы увидеть гайд</p>
+            </div>
+        </section>
+
+        <!-- Вот он, блок выбора специализаций! -->
+        <div class="spec-list-wrapper">
+            <h2 class="section-title">Специализации</h2>
+            <div class="spec-list">
+                <!-- Цикл проходит по всем спекам, которые передал view -->
+                {% for spec in specializations %}
+                <!-- Каждая карточка - это ссылка на страницу с гайдом -->
+                <a href="{{ spec.get_absolute_url }}" class="spec-card">
+                    <div class="spec-icon">{{ spec.icon }}</div>
+                    <div class="spec-info">
+                        <h3>{{ spec.name }}</h3>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 WoW Guides | Сделано фанатами Азерота ❤️</p>
+    </footer>
+</body>
+</html>

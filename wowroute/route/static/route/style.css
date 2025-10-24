@@ -1,118 +1,57 @@
+/* ======================================= */
+/* === ОБЩИЕ СТИЛИ И СБРОСЫ === */
+/* ======================================= */
 body {
     margin: 0;
-    background-color: #0a0a0f;
-    color: #e0d8b0;
-    font-family: 'Trebuchet MS', sans-serif;
+    font-family: 'Segoe UI', sans-serif;
+    color: #f2f2f2;
+    background-color: #0e0e0e;
+    overflow-x: hidden;
 }
 
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ======================================= */
+/* === HEADER === */
+/* ======================================= */
 header {
-    background-color: #1c1c24;
-    padding: 20px;
     text-align: center;
-    border-bottom: 2px solid #c49b3f;
+    padding: 25px 0 15px;
+    background: linear-gradient(180deg, #1a1a22 0%, #0f0f12 100%);
+    border-bottom: 2px solid #ffcc00;
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.3);
 }
 
-nav a {
+header h1 {
+    color: #ffcc00;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+header nav a {
     color: #c49b3f;
     margin: 0 15px;
     text-decoration: none;
     font-weight: bold;
-    transition: color 0.3s;
+    transition: 0.3s;
 }
 
-nav a:hover {
+header nav a:hover {
     color: #fff;
+    text-shadow: 0 0 10px #ffcc00;
 }
 
+/* ======================================= */
+/* === БАННЕР (ГЛАВНАЯ СТРАНИЦА) === */
+/* ======================================= */
 .banner {
     position: relative;
-    background: url("../img/banner.jpg") center/cover no-repeat;
-    height: 400px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: white;
-}
-
-.overlay {
-    background-color: rgba(0, 0, 0, 0.6);
-    padding: 40px;
-    border-radius: 15px;
-    text-align: center;
-}
-
-.section-title {
-    text-align: center;
-    font-size: 28px;
-    color: #c49b3f;
-    margin-top: 40px;
-}
-
-.guide-list {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    padding: 40px;
-    gap: 30px;
-}
-
-.guide-card {
-    background-color: #1c1c24;
-    border: 1px solid #c49b3f;
-    border-radius: 10px;
-    width: 320px;
-    overflow: hidden;
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.guide-card:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 20px #c49b3f55;
-}
-
-.guide-card img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-}
-
-.guide-content {
-    padding: 15px;
-}
-
-.guide-content h3 {
-    color: #e5c573;
-    margin-bottom: 10px;
-}
-
-.btn {
-    display: inline-block;
-    margin-top: 10px;
-    background-color: #c49b3f;
-    color: #000;
-    padding: 10px 20px;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: bold;
-    transition: background 0.3s;
-}
-
-.btn:hover {
-    background-color: #e5c573;
-}
-
-footer {
-    text-align: center;
-    padding: 20px;
-    border-top: 1px solid #c49b3f;
-    background-color: #1c1c24;
-    color: #c49b3f;
-}
-
-.banner {
-    position: relative;
-    background: url("{% static 'route/img/banner.jpg' %}") no-repeat center center/cover;
-    height: 400px;
+    height: 450px;
+    background-size: cover;
+    background-position: center;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -129,18 +68,375 @@ footer {
 
 .banner .overlay {
     position: relative;
-    z-index: 2;
-    max-width: 800px;
-    padding: 20px;
+    z-index: 1;
+    max-width: 700px;
 }
 
 .banner h2 {
-    font-size: 2.4em;
-    margin-bottom: 10px;
-    text-shadow: 2px 2px 10px #000;
+    font-size: 2.8em;
+    text-shadow: 2px 2px 15px #000;
 }
 
 .banner p {
     font-size: 1.2em;
-    color: #ddd;
+    color: #e0e0e0;
+}
+
+.btn {
+    display: inline-block;
+    background: #ffcc00;
+    color: #000;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #ffd633;
+    transform: scale(1.05);
+}
+
+.btn.big {
+    padding: 14px 28px;
+    font-size: 1.1em;
+}
+
+/* ======================================= */
+/* === ОБЩИЕ СТИЛИ СЕКЦИЙ === */
+/* ======================================= */
+.content,
+.classes,
+.news,
+.about {
+    width: 90%;
+    max-width: 1200px;
+    margin: 60px auto;
+}
+
+.section-title {
+    text-align: center;
+    color: #ffcc00;
+    margin-bottom: 30px;
+    font-size: 2em;
+    text-transform: uppercase;
+}
+
+/* ========================================================= */
+/* === ПОПУЛЯРНЫЕ ГАЙДЫ (ВОТ КОД, КОТОРЫЙ ВСЁ ЧИНИТ) === */
+/* ========================================================= */
+.guide-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.guide-card {
+    background: #1c1c24;
+    border-radius: 15px;
+    padding: 15px;
+    width: 280px;
+    text-align: center;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.guide-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.3);
+}
+
+.guide-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.guide-card .guide-content {
+    padding-top: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.guide-card .guide-content h3 {
+    margin-top: 0;
+}
+
+/* ======================================= */
+/* === ГЛАВНАЯ СТРАНИЦА: КЛАССЫ АЗЕРОТА === */
+/* ======================================= */
+.classes {
+    margin-top: 60px;
+    padding: 0 20px;
+}
+
+.class-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 20px auto 0;
+    align-items: stretch;
+}
+
+.class-card {
+    position: relative;
+    height: 160px;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    border: 2px solid rgba(255,255,255,0.02);
+    background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.45));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.class-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: center;
+    transition: transform 0.5s ease, filter 0.3s ease;
+    filter: brightness(0.52) contrast(1.05);
+}
+
+.class-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.6) 100%);
+    pointer-events: none;
+    transition: background 0.3s ease;
+}
+
+.class-card h3 {
+    position: relative;
+    z-index: 3;
+    margin: 0;
+    color: #fff;
+    font-size: 1.05rem;
+    text-shadow: 0 6px 18px rgba(0,0,0,0.8), 0 2px 6px rgba(0,0,0,0.6);
+    padding: 0 12px;
+    text-align: center;
+    line-height: 1.1;
+}
+
+.class-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.6), 0 6px 18px rgba(255,204,0,0.06);
+    border-color: var(--border-color, #ffcc00);
+}
+
+.class-card:hover img {
+    transform: scale(1.06);
+    filter: brightness(0.45) contrast(1.08);
+}
+
+@media (max-width: 520px) {
+    .class-grid { gap: 12px; }
+    .class-card { height: 140px; }
+    .class-card h3 { font-size: 0.98rem; }
+}
+
+/* ======================================= */
+/* === НОВОСТИ И ДРУГИЕ БЛОКИ === */
+/* ======================================= */
+.news-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.news-list article {
+    background: #1c1c24;
+    border-radius: 10px;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+.news-list article:hover {
+    background: #272732;
+    transform: translateY(-5px);
+}
+
+.about-content {
+    text-align: center;
+    background: radial-gradient(circle at center, #1a1a22 0%, #0e0e0e 100%);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.2);
+}
+
+.about-content h2 {
+    color: #ffcc00;
+    margin-bottom: 15px;
+}
+
+/* ======================================= */
+/* === СТРАНИЦЫ ГАЙДОВ И ВЫБОРА СПЕКА === */
+/* ======================================= */
+.guide-container {
+    width: 100%;
+    margin: 0 auto;
+    padding-bottom: 50px;
+}
+
+.guide-banner {
+    position: relative;
+    height: 350px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    border-bottom: 2px solid #ffcc00;
+}
+
+.guide-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.guide-banner .overlay {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.guide-banner h2 {
+    font-size: 3.2em;
+    text-shadow: 2px 2px 20px #000;
+    color: #ffcc00;
+    margin: 0;
+}
+
+.guide-banner p {
+    font-size: 1.4em;
+    color: #e0e0e0;
+    margin-top: 10px;
+}
+
+.spec-list-wrapper {
+    width: 90%;
+    max-width: 900px;
+    margin: 50px auto 0;
+}
+
+.spec-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.spec-card {
+    display: flex;
+    align-items: center;
+    background: #1c1c24;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #2a2a33;
+    text-decoration: none;
+    color: #f2f2f2;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.spec-card:hover {
+    transform: translateY(-5px);
+    border-color: #ffcc00;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+.spec-icon {
+    font-size: 2.5em;
+    margin-right: 20px;
+}
+
+.spec-info h3 {
+    margin: 0;
+    font-size: 1.4em;
+    color: #e0e0e0;
+}
+
+.guide-content-wrapper {
+    width: 90%;
+    max-width: 900px;
+    margin: 50px auto 0;
+    background-color: #1a1a22;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.7);
+    border: 1px solid #2a2a33;
+}
+
+.guide-section {
+    margin-bottom: 35px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 25px;
+}
+
+.guide-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 10px;
+}
+
+.guide-section h3 {
+    color: #ffcc00;
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.guide-section h3 .icon {
+    margin-right: 15px;
+    font-style: normal;
+}
+
+.guide-section p {
+    font-size: 1.1em;
+    line-height: 1.7;
+    color: #dcdcdc;
+    padding-left: 10px;
+}
+
+/* ======================================= */
+/* === FOOTER === */
+/* ======================================= */
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+    background: #111116;
+    color: #c49b3f;
+    border-top: 1px solid #c49b3f;
+}
+
+footer .socials img {
+    width: 28px;
+    margin: 0 8px;
+    opacity: 0.8;
+    transition: 0.3s;
+}
+
+footer .socials img:hover {
+    opacity: 1;
+    transform: scale(1.1);
 }

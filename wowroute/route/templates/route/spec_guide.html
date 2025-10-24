@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WoW Guides — {{ guide.title }}</title>
+    <link rel="stylesheet" href="{% static 'route/style.css' %}">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <h1>⚔️ World of Warcraft Guides</h1>
+        <nav>
+            <a href="{% url 'route:index' %}">Главная</a>
+            <a href="#">Классы</a>
+        </nav>
+    </header>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ ГАЙДА -->
+    <main class="guide-container">
+        <!-- Баннер класса (используем картинку всего класса) -->
+        <section class="guide-banner" style="background-image: url('{% static spec.wow_class.image %}');">
+            <div class="overlay">
+                <h2>{{ guide.title }}</h2>
+                <p>{{ guide.spec_name }}</p>
+            </div>
+        </section>
+
+        <!-- Секции гайда -->
+        <div class="guide-content-wrapper">
+            <article class="guide-section">
+                <h3><i class="icon">📜</i> Общее описание</h3>
+                <!-- ЭТА СТРОКА ВЫВОДИТ ТЕКСТ ОПИСАНИЯ -->
+                <p>{{ guide.description|linebreaks }}</p>
+            </article>
+
+            <article class="guide-section">
+                <h3><i class="icon">🌳</i> Таланты и билды</h3>
+                <!-- ЭТА СТРОКА ВЫВОДИТ ТЕКСТ О ТАЛАНТАХ -->
+                <p>{{ guide.talents|linebreaks }}</p>
+            </article>
+
+            <article class="guide-section">
+                <h3><i class="icon">🔄</i> Ротация и приоритеты</h3>
+                <!-- ЭТА СТРОКА ВЫВОДИТ ТЕКСТ О РОТАЦИИ -->
+                <p>{{ guide.rotation|linebreaks }}</p>
+            </article>
+
+            <article class="guide-section">
+                <h3><i class="icon">📊</i> Приоритет характеристик</h3>
+                <!-- ЭТА СТРОКА ВЫВОДИТ ТЕКСТ О ХАРАКТЕРИСТИКАХ -->
+                <p>{{ guide.stats|linebreaks }}</p>
+            </article>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 WoW Guides | Сделано фанатами Азерота ❤️</p>
+    </footer>
+</body>
+</html>

@@ -8,28 +8,29 @@
     <link rel="stylesheet" href="{% static 'route/style.css' %}">
 </head>
 <body>
+    <!-- HEADER -->
     <header>
         <h1>⚔️ World of Warcraft Guides</h1>
         <nav>
-            <a href="#">Главная</a>
-            <a href="#">Классы</a>
-            <a href="#">Фарм</a>
-            <a href="#">PvP</a>
+            <a href="{% url 'route:index' %}">Главная</a>
+            <a href="#classes">Классы</a>
+            <a href="#news">Новости</a>
         </nav>
     </header>
 
-   
+    <!-- БАННЕР -->
     <section class="banner" style="background-image: url('{% static "route/img/banner.jpg" %}');">
         <div class="overlay">
-            <h2>Лучшие гайды по WoW: War Within</h2>
-            <p>Актуальные советы, билды и стратегии для всех классов Азерота.</p>
+            <h2>Покори Азерот вместе с лучшими гайдами!</h2>
+            <p>Стратегии, билды и советы для World of Warcraft: War Within</p>
         </div>
     </section>
 
+    <!-- ПОПУЛЯРНЫЕ ГАЙДЫ -->
     <main class="content">
         <h2 class="section-title">Популярные гайды</h2>
         <div class="guide-list">
-            {% for guide in guides %}
+            {% for guide in popular_guides %}
             <div class="guide-card">
                 <img src="{% static guide.image %}" alt="{{ guide.title }}">
                 <div class="guide-content">
@@ -42,8 +43,55 @@
         </div>
     </main>
 
+    <!-- КЛАССЫ АЗЕРОТА -->
+    <section id="classes" class="classes">
+        <h2 class="section-title">Классы Азерота</h2>
+        <div class="class-grid">
+            {% for wow_class in classes %}
+            <a href="{{ wow_class.get_absolute_url }}" class="class-card {{ wow_class.slug }}" style="--border-color: {{ wow_class.border_color }};">
+                <img src="{% static wow_class.image %}" alt="{{ wow_class.name }}">
+                <h3>{{ wow_class.name }}</h3>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- НОВОСТИ АЗЕРОТА -->
+    <section id="news" class="news">
+        <h2 class="section-title">Новости Азерота</h2>
+        <div class="news-list">
+            <article>
+                <h3>⚡ Обновление War Within 11.0</h3>
+                <p>Blizzard представили новую цепочку заданий, обновлённые таланты и систему снаряжения.</p>
+            </article>
+            <article>
+                <h3>🔥 Лучшие споты для фарма золота</h3>
+                <p>Где фармить быстрее всего? Актуальные локации и маршруты для всех профессий.</p>
+            </article>
+            <article>
+                <h3>🕯️ Секреты рейда «Темный Город»</h3>
+                <p>Подробный разбор всех боссов, механик и оптимальных билдов для рейдов.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- О ПРОЕКТЕ -->
+    <section class="about">
+        <div class="about-content">
+            <h2>О проекте</h2>
+            <p>WoW Guides создан фанатами World of Warcraft для фанатов. Мы делимся опытом, секретами и стратегиями, чтобы каждый герой Азерота мог стать сильнее.</p>
+            <p>Подписывайтесь на нас в соцсетях и оставайтесь в курсе последних событий!</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
     <footer>
         <p>© 2025 WoW Guides | Сделано фанатами Азерота ❤️</p>
+        <div class="socials">
+            <a href="#"><img src="{% static 'route/img/discord.png' %}" alt="Discord"></a>
+            <a href="#"><img src="{% static 'route/img/youtube.png' %}" alt="YouTube"></a>
+            <a href="#"><img src="{% static 'route/img/github.png' %}" alt="GitHub"></a>
+        </div>
     </footer>
 </body>
 </html>

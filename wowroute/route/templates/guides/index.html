@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>WoW Guides — Главная</title>
+    <link rel="stylesheet" href="{% static 'guides/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>⚔️ World of Warcraft Guides</h1>
+        <nav>
+            <a href="#">Главная</a>
+            <a href="#">Классы</a>
+            <a href="#">Фарм</a>
+            <a href="#">PvP</a>
+        </nav>
+    </header>
+
+    <section class="banner">
+        <h2>Лучшие гайды по WoW: War Within</h2>
+        <p>Актуальные советы, билды и стратегии для всех классов.</p>
+    </section>
+
+    <main>
+        <div class="guide-list">
+            {% for guide in guides %}
+            <div class="guide-card">
+                <img src="{% static guide.image %}" alt="{{ guide.title }}">
+                <h3>{{ guide.title }}</h3>
+                <p>{{ guide.desc }}</p>
+                <a href="#" class="btn">Читать</a>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 WoW Guides | Сделано с ❤️ фанатами Азерота</p>
+    </footer>
+</body>
+</html>

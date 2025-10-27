@@ -1,22 +1,7 @@
+{% extends 'route/base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WoW Guides — Главная</title>
-    <link rel="stylesheet" href="{% static 'route/style.css' %}">
-</head>
-<body>
-    <!-- HEADER -->
-    <header>
-        <h1>⚔️ World of Warcraft Guides</h1>
-        <nav>
-            <a href="{% url 'route:index' %}">Главная</a>
-            <a href="#classes">Классы</a>
-            <a href="#news">Новости</a>
-        </nav>
-    </header>
+{% block title %}WoW Guides — Главная{% endblock %}
+{% block content %}
 
     <!-- БАННЕР -->
     <section class="banner" style="background-image: url('{% static "route/img/banner.jpg" %}');">
@@ -84,14 +69,4 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer>
-        <p>© 2025 WoW Guides | Сделано фанатами Азерота ❤️</p>
-        <div class="socials">
-            <a href="#"><img src="{% static 'route/img/discord.png' %}" alt="Discord"></a>
-            <a href="#"><img src="{% static 'route/img/youtube.png' %}" alt="YouTube"></a>
-            <a href="#"><img src="{% static 'route/img/github.png' %}" alt="GitHub"></a>
-        </div>
-    </footer>
-</body>
-</html>
+{% endblock %}

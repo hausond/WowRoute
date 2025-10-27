@@ -1,0 +1,37 @@
+{% extends 'route/base.html' %}
+{% load static %}
+{% block title %}Вход — WoW Guides{% endblock %}
+{% block content %}
+<section class="auth-section">
+    <div class="auth-card">
+        <h2>Войти в личный кабинет</h2>
+        <p class="auth-subtitle">Получите быстрый доступ к избранным гайдам и заметкам.</p>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <div class="form-field">
+                <label for="id_username">Имя пользователя</label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                    <div class="field-error">{{ form.username.errors|striptags }}</div>
+                {% endif %}
+            </div>
+            <div class="form-field">
+                <label for="id_password">Пароль</label>
+                {{ form.password }}
+                {% if form.password.errors %}
+                    <div class="field-error">{{ form.password.errors|striptags }}</div>
+                {% endif %}
+            </div>
+            <button type="submit" class="btn big full">Войти</button>
+        </form>
+        <p class="auth-switch">Нет аккаунта? <a href="{% url 'route:register' %}">Зарегистрируйтесь</a>.</p>
+    </div>
+</section>
+{% endblock %}

@@ -1,4 +1,10 @@
-from django.shortcuts import render, get_object_or_404
+from django.contrib import messages
+from django.contrib.auth import login, logout
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import AuthenticationForm
+from django.shortcuts import get_object_or_404, redirect, render
+
+from .forms import CustomUserCreationForm
 from .models import WoWClass, Specialization
 
 # ОБНОВЛЕННАЯ И ПОЛНОСТЬЮ ЗАПОЛНЕННАЯ СТРУКТУРА ДАННЫХ ДЛЯ ГАЙДОВ
@@ -330,9 +336,9 @@ def spec_guide_view(request, class_slug, spec_slug):
     guide_content = GUIDE_DATA.get(guide_key, {
         'title': f'{specialization.name} (Гайд в разработке)',
         'spec_name': 'Скоро здесь будет подробная информация!',
-        'description': 'Наша команда уже работает над этим гайдом. Загляните позже!', 
-        'talents': 'Информация о талантах появится в ближайшее время.', 
-        'rotation': 'Информация о ротации появится в ближайшее время.', 
+        'description': 'Наша команда уже работает над этим гайдом. Загляните позже!',
+        'talents': 'Информация о талантах появится в ближайшее время.',
+        'rotation': 'Информация о ротации появится в ближайшее время.',
         'stats': 'Информация о характеристиках появится в ближайшее время.'
     })
 
@@ -341,3 +347,53 @@ def spec_guide_view(request, class_slug, spec_slug):
         'guide': guide_content,
     }
     return render(request, 'route/spec_guide.html', context)
+
+
+def register_view(request):
+    if request.user.is_authenticated:
+        return redirect('route:profile')
+
+    if request.method == "POST":
+        form = CustomUserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            messages.success(request, "Регистрация прошла успешно! Добро пожаловать в Азерот.")
+            return redirect('route:profile')
+    else:
+        form = CustomUserCreationForm()
+
+    return render(request, 'route/register.html', {"form": form})
+
+
+def login_view(request):
+    if request.user.is_authenticated:
+        return redirect('route:profile')
+
+    form = AuthenticationForm(request, data=request.POST or None)
+    form.fields["username"].widget.attrs.update(
+        {"class": "auth-input", "placeholder": "Имя пользователя"}
+    )
+    form.fields["password"].widget.attrs.update(
+        {"class": "auth-input", "placeholder": "Пароль"}
+    )
+    if request.method == "POST" and form.is_valid():
+        user = form.get_user()
+        login(request, user)
+        messages.success(request, "Вы успешно вошли в личный кабинет.")
+        return redirect('route:profile')
+
+    return render(request, 'route/login.html', {"form": form})
+
+
+def logout_view(request):
+    if request.method == "POST":
+        logout(request)
+        messages.info(request, "Вы вышли из аккаунта. До встречи!")
+        return redirect('route:index')
+    return redirect('route:index')
+
+
+@login_required
+def profile_view(request):
+    return render(request, 'route/profile.html')

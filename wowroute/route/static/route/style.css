@@ -17,31 +17,87 @@ a {
 /* ======================================= */
 /* === HEADER === */
 /* ======================================= */
-header {
-    text-align: center;
-    padding: 25px 0 15px;
+.site-header {
+    padding: 18px 0;
     background: linear-gradient(180deg, #1a1a22 0%, #0f0f12 100%);
     border-bottom: 2px solid #ffcc00;
     box-shadow: 0 0 15px rgba(255, 204, 0, 0.3);
 }
 
-header h1 {
-    color: #ffcc00;
-    margin-bottom: 10px;
-    letter-spacing: 1px;
+.header-inner {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 24px;
 }
 
-header nav a {
+.logo {
+    font-size: 1.4rem;
+    color: #ffcc00;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.main-nav {
+    display: flex;
+    gap: 18px;
+    flex-grow: 1;
+}
+
+.main-nav a {
     color: #c49b3f;
-    margin: 0 15px;
-    text-decoration: none;
     font-weight: bold;
     transition: 0.3s;
 }
 
-header nav a:hover {
+.main-nav a:hover {
     color: #fff;
     text-shadow: 0 0 10px #ffcc00;
+}
+
+.auth-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.auth-link {
+    color: #c49b3f;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.auth-link.highlight {
+    background: #ffcc00;
+    color: #0b0b0b;
+    padding: 8px 16px;
+    border-radius: 20px;
+    box-shadow: 0 0 12px rgba(255, 204, 0, 0.2);
+}
+
+.auth-link:hover,
+.auth-link.highlight:hover {
+    color: #fff;
+    text-shadow: 0 0 10px #ffcc00;
+}
+
+.auth-link.highlight:hover {
+    background: #ffd633;
+}
+
+.logout-form {
+    margin: 0;
+}
+
+.logout-button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+    color: inherit;
 }
 
 /* ======================================= */
@@ -102,6 +158,47 @@ header nav a:hover {
 .btn.big {
     padding: 14px 28px;
     font-size: 1.1em;
+}
+
+.btn.full {
+    width: 100%;
+}
+
+.messages {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    background: rgba(24, 24, 32, 0.85);
+    border: 1px solid rgba(255, 204, 0, 0.3);
+}
+
+.message.success {
+    border-color: rgba(0, 200, 120, 0.4);
+    color: #9cf2c6;
+}
+
+.message.info {
+    border-color: rgba(102, 153, 255, 0.4);
+    color: #a8c9ff;
+}
+
+.message.error {
+    border-color: rgba(255, 102, 102, 0.4);
+    color: #ffaaaa;
+}
+
+.message.warning {
+    border-color: rgba(255, 204, 0, 0.4);
+    color: #ffe7a1;
 }
 
 /* ======================================= */
@@ -177,6 +274,96 @@ header nav a:hover {
     padding: 0 20px;
 }
 
+/* ======================================= */
+/* === ФОРМЫ АВТОРИЗАЦИИ === */
+/* ======================================= */
+.auth-section {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 20px;
+}
+
+.auth-card {
+    background: linear-gradient(160deg, rgba(26, 26, 40, 0.95), rgba(14, 14, 20, 0.95));
+    border: 1px solid rgba(255, 204, 0, 0.2);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+    border-radius: 18px;
+    padding: 35px;
+    max-width: 420px;
+    width: 100%;
+}
+
+.auth-card h2 {
+    color: #ffcc00;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    color: #c9c9cf;
+    margin-bottom: 25px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.form-field label {
+    font-weight: 600;
+    color: #f5d67b;
+}
+
+.auth-input,
+.form-field input {
+    background: rgba(12, 12, 18, 0.9);
+    border: 1px solid rgba(255, 204, 0, 0.3);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: #f2f2f2;
+}
+
+.field-help {
+    font-size: 0.85rem;
+    color: #b1b1bb;
+    margin: -4px 0 4px;
+}
+
+.auth-input:focus,
+.form-field input:focus {
+    outline: none;
+    border-color: #ffcc00;
+    box-shadow: 0 0 12px rgba(255, 204, 0, 0.25);
+}
+
+.form-errors,
+.field-error {
+    font-size: 0.9rem;
+    color: #ff9f9f;
+    background: rgba(110, 20, 20, 0.35);
+    border: 1px solid rgba(255, 100, 100, 0.35);
+    padding: 10px 12px;
+    border-radius: 10px;
+}
+
+.field-error {
+    margin-top: -6px;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 18px;
+    color: #c9c9cf;
+}
+
+.auth-switch a {
+    color: #ffcc00;
+    font-weight: 600;
+}
+
 .class-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -198,6 +385,113 @@ header nav a:hover {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+/* ======================================= */
+/* === ЛИЧНЫЙ КАБИНЕТ === */
+/* ======================================= */
+.profile-banner {
+    position: relative;
+    background-image: linear-gradient(135deg, rgba(12, 12, 18, 0.92), rgba(40, 30, 60, 0.85)), url('../img/banner.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 80px 20px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.profile-banner__overlay {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.profile-banner h2 {
+    color: #ffcc00;
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+}
+
+.profile-content {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto 80px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+}
+
+.profile-card {
+    background: linear-gradient(160deg, rgba(26, 26, 40, 0.95), rgba(14, 14, 20, 0.95));
+    border: 1px solid rgba(255, 204, 0, 0.2);
+    border-radius: 18px;
+    padding: 35px;
+    line-height: 1.6;
+}
+
+.profile-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.profile-card li {
+    margin-bottom: 12px;
+}
+
+.profile-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.highlight-card {
+    background: rgba(22, 22, 32, 0.9);
+    border: 1px solid rgba(255, 204, 0, 0.2);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+}
+
+.highlight-card h4 {
+    color: #ffcc00;
+    margin-top: 0;
+}
+
+/* ======================================= */
+/* === АДАПТИВНОСТЬ === */
+/* ======================================= */
+@media (max-width: 900px) {
+    .header-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .main-nav {
+        order: 3;
+        justify-content: center;
+    }
+
+    .auth-controls {
+        order: 2;
+    }
+
+    .profile-content {
+        gap: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .auth-card {
+        padding: 25px;
+    }
+
+    .profile-banner {
+        padding: 60px 20px;
+    }
+
+    .profile-card {
+        padding: 25px;
+    }
 }
 
 .class-card img {

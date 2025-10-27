@@ -1,0 +1,39 @@
+{% extends 'route/base.html' %}
+{% load static %}
+{% block title %}Личный кабинет — WoW Guides{% endblock %}
+{% block content %}
+<section class="profile-banner">
+    <div class="profile-banner__overlay">
+        <h2>Личный кабинет героя</h2>
+        <p>Следите за прогрессом, собирайте избранные гайды и готовьтесь к новым приключениям.</p>
+    </div>
+</section>
+
+<section class="profile-content">
+    <div class="profile-card">
+        <h3>Добро пожаловать, {{ request.user.username }}!</h3>
+        <p>Мы готовим персональные подборки гайдов и инструменты прогресса. Совсем скоро здесь появятся:</p>
+        <ul>
+            <li>⚔️ Список избранных гайдов и заметок.</li>
+            <li>🛡️ Ваши актуальные персонажи и специализации.</li>
+            <li>📅 Расписание рейдов и напоминания об ивентах.</li>
+        </ul>
+        <p>А пока вы можете продолжить изучать <a href="{% url 'route:index' %}#classes">классы Азерота</a> и делиться опытом с друзьями.</p>
+    </div>
+
+    <div class="profile-highlights">
+        <article class="highlight-card">
+            <h4>Последние новости</h4>
+            <p>War Within уже близко! Мы обновляем гайды под каждое крупное обновление, чтобы вы всегда были готовы.</p>
+        </article>
+        <article class="highlight-card">
+            <h4>Сообщество</h4>
+            <p>Присоединяйтесь к нашим социальным сетям, чтобы обсуждать стратегии и делиться идеями с другими игроками.</p>
+        </article>
+        <article class="highlight-card">
+            <h4>Что дальше?</h4>
+            <p>В будущих обновлениях: синхронизация с Battle.net, отслеживание лута и персональные рекомендации.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}
